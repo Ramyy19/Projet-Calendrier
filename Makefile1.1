@@ -1,0 +1,22 @@
+# Variables pour le compilateur et les options
+CC = gcc
+CFLAGS = -Wall -Wextra -g
+
+# Cible principale : testdate
+all: testdate
+
+# Règle pour générer l'exécutable testdate
+testdate: date.o testdate.o
+	$(CC) $(CFLAGS) -o testdate date.o testdate.o
+
+# Règle pour compiler le fichier date.c en date.o
+date.o: date.c date.h
+	$(CC) $(CFLAGS) -c date.c
+
+# Règle pour compiler le fichier testdate.c en testdate.o
+testdate.o: testdate.c date.h
+	$(CC) $(CFLAGS) -c testdate.c
+
+# Règle pour nettoyer les fichiers compilés
+clean:
+	rm -f *.o testdate

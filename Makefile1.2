@@ -1,0 +1,24 @@
+CC = gcc
+CFLAGS = -Wall -g
+OBJFILES = testevenement.o evenement.o date.o
+TARGET = testevenement
+
+# Règle pour l'exécutable final
+$(TARGET): $(OBJFILES)
+	$(CC) $(OBJFILES) -o $(TARGET)
+
+# Règle pour le fichier testevenement.o
+testevenement.o: testevenement.c evenement.h
+	$(CC) $(CFLAGS) -c testevenement.c
+
+# Règle pour le fichier evenement.o
+evenement.o: evenement.c evenement.h date.h
+	$(CC) $(CFLAGS) -c evenement.c
+
+# Règle pour le fichier date.o
+date.o: date.c date.h
+	$(CC) $(CFLAGS) -c date.c
+
+# Nettoyage des fichiers objets et de l'exécutable
+clean:
+	rm -f $(OBJFILES) $(TARGET)

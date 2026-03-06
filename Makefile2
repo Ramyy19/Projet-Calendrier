@@ -1,0 +1,24 @@
+# Variables
+CC = gcc
+CFLAGS = -Wall -g
+OBJ = evenement.o calendrier.o testcalendrier.o
+EXEC = testcalendrier
+
+# Règles de compilation
+all: $(EXEC)
+
+$(EXEC): $(OBJ)
+	$(CC) $(OBJ) -o $(EXEC)
+
+evenement.o: evenement.c evenement.h
+	$(CC) $(CFLAGS) -c evenement.c
+
+calendrier.o: calendrier.c calendrier.h evenement.h
+	$(CC) $(CFLAGS) -c calendrier.c
+
+testcalendrier.o: testcalendrier.c calendrier.h evenement.h date.h
+	$(CC) $(CFLAGS) -c testcalendrier.c
+
+# Nettoyage
+clean:
+	rm -f $(OBJ) $(EXEC)
